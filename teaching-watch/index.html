@@ -6,47 +6,35 @@
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Learn-the-Time Watch</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Pacifico&display=swap">
 <style>
-/* Layout: the watch is the page. Big wristwatch on the left, readout and helpers on the right; one column on a phone.
-   Colour carries the lesson: everything about hours is raspberry, everything about minutes is blue. */
+/* Layout: a princess wristwatch with a jewelled tiara is the page; readout and helpers sit beside it, one column on a phone.
+   One deliberate pink world in every theme. Colour still carries the lesson: hours are hot pink (heart hand), minutes are purple (star wand). */
 :root {
-  --bg: #f1f0fa; --panel: #ffffff; --ink: #261f4d; --muted: #645e88; --line: #d9d5ee;
-  --hour: #cc1f66; --hour-soft: #fde3ee;
-  --minute: #1c5fcc; --minute-soft: #dde9fd;
-  --second: #d98200;
-  --face: #fffdf8; --case: #2a2350;
-  --strap: #6b4fc4; --strap-edge: #543aa8;
-  --good: #19794b; --good-soft: #def4e8; --past: #e4f4ea; --to: #fdf0da;
+  color-scheme: light;
+  --bg: #ffe3f0; --bg-2: #ffd0e6; --panel: #fff8fc; --ink: #6e1450; --muted: #a8457f; --line: #f8c3dd;
+  --hour: #e3147c; --hour-soft: #ffd8eb;
+  --minute: #8436e8; --minute-soft: #efe2ff;
+  --second: #e8a400;
+  --face: #fffafd; --case: #e0559c; --bezel: #fbe6f8;
+  --strap: #ff9fcd; --strap-edge: #ea6aa8;
+  --gold: #ffd25e; --gold-edge: #d99a17; --pearl: #ffffff;
+  --gem-a: #ff4fa3; --gem-b: #a463ff; --gem-c: #4fd2e8;
+  --good: #14895a; --good-soft: #dbf7e9; --past: #e8fbf3; --to: #fff0db;
   --display: "Fredoka", "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --script: "Pacifico", "Fredoka", cursive;
   --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #151228; --panel: #211c3d; --ink: #efecff; --muted: #aaa4cd; --line: #3b3462;
-    --hour: #ff7fb1; --hour-soft: #4a1f3a;
-    --minute: #86b4ff; --minute-soft: #1f315e;
-    --second: #ffb84a;
-    --face: #2a2449; --case: #6a61a8;
-    --strap: #7459cf; --strap-edge: #5a42b3;
-    --good: #62d49c; --good-soft: #17382b; --past: #1f3a33; --to: #3f3320;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #151228; --panel: #211c3d; --ink: #efecff; --muted: #aaa4cd; --line: #3b3462;
-  --hour: #ff7fb1; --hour-soft: #4a1f3a;
-  --minute: #86b4ff; --minute-soft: #1f315e;
-  --second: #ffb84a;
-  --face: #2a2449; --case: #6a61a8;
-  --strap: #7459cf; --strap-edge: #5a42b3;
-  --good: #62d49c; --good-soft: #17382b; --past: #1f3a33; --to: #3f3320;
-  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 body {
-  background: var(--bg); color: var(--ink);
+  background-color: var(--bg); color: var(--ink);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffffff' opacity='0.75'%3E%3Cpath d='M20 8l2.5 6.5L29 17l-6.5 2.5L20 26l-2.5-6.5L11 17l6.5-2.5z'/%3E%3Ccircle cx='92' cy='30' r='2.5'/%3E%3Ccircle cx='60' cy='96' r='2'/%3E%3C/g%3E%3Cpath fill='%23ff9fcd' opacity='0.45' d='M86 84c-4-6-14-4-12 4 1 5 12 11 12 11s11-6 12-11c2-8-8-10-12-4z'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 0%, #fff4fa 0, transparent 45%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background-attachment: scroll, fixed, fixed;
+  min-height: 100%;
   font-family: var(--body); font-size: 16px; line-height: 1.45;
   padding-block: 20px 40px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -54,7 +42,7 @@ body {
 }
 .page { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-h1 { font-family: var(--display); font-weight: 700; font-size: 1.7rem; margin: 0; text-wrap: balance; }
+h1 { font-family: var(--script); font-weight: 400; font-size: 2.3rem; color: var(--hour); text-shadow: 0 2px 0 var(--panel), 0 4px 12px rgba(227, 20, 124, 0.25); line-height: 1.3; margin: 0; text-wrap: balance; }
 header p { margin: 0; color: var(--muted); font-weight: 700; }
 
 .layout { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: start; }
@@ -62,15 +50,17 @@ header p { margin: 0; color: var(--muted); font-weight: 700; }
 
 /* ---- watch ---- */
 .watch-col { display: grid; gap: 10px; justify-items: center; min-width: 0; }
-#watch { width: 100%; max-width: 520px; height: auto; display: block; user-select: none; -webkit-user-select: none; }
+#watch { filter: drop-shadow(0 10px 18px rgba(200, 40, 120, 0.25)); width: 100%; max-width: 520px; height: auto; display: block; user-select: none; -webkit-user-select: none; }
 #dial { touch-action: none; cursor: grab; }
 #dial.dragging { cursor: grabbing; }
 #dial.locked { cursor: default; }
 #watch text { font-family: var(--display); font-weight: 600; text-anchor: middle; dominant-baseline: central; }
 .hour-num { fill: var(--hour); font-size: 30px; }
-.min-num { fill: var(--minute); font-size: 15px; }
-.half-label { fill: var(--muted); font-size: 13px; letter-spacing: 0.08em; }
+.min-num { fill: var(--minute); font-size: 16px; }
+.half-label { fill: var(--muted); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; }
 .fade { transition: opacity 0.3s ease; }
+.twinkle { animation: twinkle 1.8s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
 .fade.off { opacity: 0; pointer-events: none; }
 .btn, .chip span, .tabs button { transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.12s, opacity 0.2s; }
 .btn:active, .tabs button:active { transform: scale(0.95); }
@@ -85,41 +75,43 @@ header p { margin: 0; color: var(--muted); font-weight: 700; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-weight: 800; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .legend i { display: inline-block; height: 8px; border-radius: 4px; }
-.legend .lh { color: var(--hour); } .legend .lh i { width: 22px; background: var(--hour); }
+.legend .lh { color: var(--hour); } .legend .lh i { width: 22px; height: 9px; background: var(--hour); }
 .legend .lm { color: var(--minute); } .legend .lm i { width: 40px; height: 6px; background: var(--minute); }
+.legend b { font-family: var(--display); font-size: 1.15rem; line-height: 1; }
 
 /* ---- side column ---- */
 .side { display: grid; gap: 16px; min-width: 0; }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--line); padding: 4px; border-radius: 14px; }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--panel); border: 2px solid var(--line); padding: 5px; border-radius: 999px; }
 .tabs button {
   font: 800 0.95rem var(--body); color: var(--ink); background: transparent; border: 0;
-  padding: 10px 6px; border-radius: 10px; cursor: pointer;
+  padding: 10px 6px; border-radius: 999px; cursor: pointer; color: var(--muted); font-family: var(--display); font-weight: 600; font-size: 1.05rem;
 }
-.tabs button[aria-selected="true"] { background: var(--panel); box-shadow: 0 1px 3px rgba(20, 10, 60, 0.18); }
+.tabs button[aria-selected="true"] { background: linear-gradient(180deg, #ff7dbb, var(--hour)); color: var(--panel); box-shadow: 0 3px 8px rgba(227, 20, 124, 0.35); }
 
-.stage { background: var(--panel); border: 2px solid var(--line); border-radius: 20px; padding: 18px; display: grid; gap: 12px; justify-items: center; text-align: center; }
-.eyebrow { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.stage { background: var(--panel); border: 3px dashed var(--line); border-radius: 30px; padding: 20px 18px; box-shadow: 0 8px 24px rgba(227, 20, 124, 0.12); display: grid; gap: 12px; justify-items: center; text-align: center; }
+.eyebrow { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .digital { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 14vw, 4.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .digital .h { color: var(--hour); } .digital .m { color: var(--minute); } .digital .c { color: var(--muted); padding: 0 2px; }
 .words { font-family: var(--display); font-weight: 600; font-size: 1.35rem; margin: 0; text-wrap: balance; }
 .prompt { font-family: var(--display); font-weight: 600; font-size: 1.4rem; margin: 0; text-wrap: balance; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .btn {
-  font: 800 1rem var(--body); color: var(--ink); background: var(--bg);
-  border: 2px solid var(--line); border-radius: 12px; padding: 9px 14px; cursor: pointer; min-height: 44px;
+  font: 800 1rem var(--body); color: var(--ink); background: var(--hour-soft);
+  border: 2px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; min-height: 44px;
+  box-shadow: 0 3px 0 var(--line);
 }
-.btn:hover { border-color: var(--muted); }
-.btn.primary { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.btn:hover { border-color: var(--hour); }
+.btn.primary { background: linear-gradient(180deg, #ff7dbb, var(--hour)); color: var(--panel); border-color: var(--hour); box-shadow: 0 3px 0 #b80f63; }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
-.choice { font-family: var(--display); font-weight: 700; font-size: 1.9rem; padding: 12px 6px; font-variant-numeric: tabular-nums; }
+.choice { background: var(--panel); border-radius: 22px; font-family: var(--display); font-weight: 700; font-size: 1.9rem; padding: 12px 6px; font-variant-numeric: tabular-nums; }
 .choice.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .choice.wrong { opacity: 0.4; text-decoration: line-through; }
 .feedback { font-weight: 800; min-height: 1.5em; margin: 0; }
 .feedback.good { color: var(--good); }
-.stars { font-family: var(--display); font-weight: 700; color: var(--second); font-size: 1.1rem; }
+.stars { font-family: var(--display); font-weight: 700; color: var(--gold-edge); font-size: 1.3rem; background: #fff4cc; border: 2px solid var(--gold); border-radius: 999px; padding: 4px 14px; }
 
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; }
-legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 8px; }
+legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; cursor: pointer; }
 .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -128,45 +120,69 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
   padding: 8px 13px 8px 10px; border-radius: 999px; border: 2px solid var(--line); background: var(--panel); color: var(--muted); min-height: 40px;
 }
 .chip span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); flex: none; }
-.chip input:checked + span { color: var(--ink); border-color: var(--ink); }
-.chip input:checked + span::before { background: var(--ink); border-color: var(--ink); }
+.chip input:checked + span { color: var(--ink); border-color: var(--muted); background: var(--hour-soft); }
+.chip input:checked + span::before { background: var(--muted); border-color: var(--muted); }
 .chip.hour input:checked + span { border-color: var(--hour); background: var(--hour-soft); }
 .chip.hour input:checked + span::before { background: var(--hour); border-color: var(--hour); }
 .chip.minute input:checked + span { border-color: var(--minute); background: var(--minute-soft); }
 .chip.minute input:checked + span::before { background: var(--minute); border-color: var(--minute); }
 .chip.level span::before { display: none; }
 .chip.level span { padding: 8px 13px; }
-.chip.level input:checked + span { background: var(--ink); color: var(--panel); }
+.chip.level input:checked + span { background: linear-gradient(180deg, #ff7dbb, var(--hour)); border-color: var(--hour); color: var(--panel); }
 .chip input:focus-visible + span, .btn:focus-visible, .tabs button:focus-visible { outline: 3px solid var(--minute); outline-offset: 2px; }
+#burst { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
 .note { margin: 0; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
 </style>
 
 <div class="page">
   <header>
-    <h1>Learn-the-Time Watch</h1>
-    <p>Drag the hands around. Switch the helpers on and off.</p>
+    <h1>Princess Time</h1>
+    <p>Drag the magic hands. Turn the helpers on and off.</p>
   </header>
 
   <div class="layout">
     <div class="watch-col">
-      <svg id="watch" viewBox="-200 -244 400 488" role="img" aria-labelledby="watchLabel">
+      <svg id="watch" viewBox="-200 -262 400 506" role="img" aria-labelledby="watchLabel">
         <title id="watchLabel">Watch showing 10:10</title>
-        <!-- strap -->
-        <g fill="var(--strap)" stroke="var(--strap-edge)" stroke-width="3">
-          <rect x="-74" y="-242" width="148" height="110" rx="16"/>
-          <rect x="-74" y="132" width="148" height="110" rx="16"/>
+        <defs>
+          <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset="1" stop-color="var(--gold)"/></linearGradient>
+          <linearGradient id="strapG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--strap-edge)"/><stop offset="0.5" stop-color="var(--strap)"/><stop offset="1" stop-color="var(--strap-edge)"/></linearGradient>
+          <path id="heart" d="M0,6 C-9,-1 -12,-6 -9,-10 C-6,-14 -1,-12 0,-8 C1,-12 6,-14 9,-10 C12,-6 9,-1 0,6Z"/>
+          <path id="star" d="M0,-12 L3.5,-4 L12,-3.6 L5.5,2 L7.4,10.5 L0,6 L-7.4,10.5 L-5.5,2 L-12,-3.6 L-3.5,-4Z"/>
+        </defs>
+        <!-- strap with hearts -->
+        <g fill="url(#strapG)" stroke="var(--strap-edge)" stroke-width="3">
+          <rect x="-74" y="-236" width="148" height="104" rx="22"/>
+          <rect x="-74" y="132" width="148" height="110" rx="22"/>
         </g>
-        <g fill="none" stroke="var(--panel)" stroke-width="2" stroke-dasharray="6 6" opacity="0.55">
-          <path d="M-60,-236V-170M60,-236V-170M-60,170V236M60,170V236"/>
+        <g fill="none" stroke="var(--pearl)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7">
+          <path d="M-60,-226V-170M60,-226V-170M-60,170V232M60,170V232"/>
         </g>
-        <g fill="var(--strap-edge)"><circle cx="0" cy="205" r="5"/><circle cx="0" cy="226" r="5"/><circle cx="0" cy="-205" r="5"/><circle cx="0" cy="-226" r="5"/></g>
-        <!-- crown -->
-        <rect x="178" y="-14" width="18" height="28" rx="5" fill="var(--case)"/>
+        <g fill="var(--pearl)" opacity="0.9">
+          <use href="#heart" transform="translate(0,186) scale(0.9)"/>
+          <use href="#heart" transform="translate(0,216) scale(0.9)"/>
+        </g>
+        <!-- side button: a little gem -->
+        <rect x="178" y="-14" width="18" height="28" rx="6" fill="url(#goldG)" stroke="var(--gold-edge)" stroke-width="2"/>
+        <circle cx="198" cy="0" r="6" fill="var(--gem-c)" stroke="var(--pearl)" stroke-width="1.5"/>
+        <!-- tiara -->
+        <g transform="translate(0,-196)">
+          <path d="M-92,22 L-80,-26 L-52,4 L-28,-40 L0,-4 L28,-40 L52,4 L80,-26 L92,22 Q0,6 -92,22Z" fill="url(#goldG)" stroke="var(--gold-edge)" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="-80" cy="-28" r="6" fill="var(--pearl)" stroke="var(--gold-edge)" stroke-width="1.5"/>
+          <circle cx="80" cy="-28" r="6" fill="var(--pearl)" stroke="var(--gold-edge)" stroke-width="1.5"/>
+          <circle cx="-28" cy="-42" r="7" fill="var(--gem-b)" stroke="var(--pearl)" stroke-width="2"/>
+          <circle cx="28" cy="-42" r="7" fill="var(--gem-b)" stroke="var(--pearl)" stroke-width="2"/>
+          <use href="#heart" fill="var(--gem-a)" stroke="var(--pearl)" stroke-width="1.5" transform="translate(0,-14) scale(1.5)"/>
+          <circle cx="-52" cy="10" r="4.5" fill="var(--gem-c)"/>
+          <circle cx="52" cy="10" r="4.5" fill="var(--gem-c)"/>
+          <g class="twinkle" fill="var(--pearl)"><use href="#star" transform="translate(-104,-34) scale(0.6)"/><use href="#star" transform="translate(108,-8) scale(0.45)"/><use href="#star" transform="translate(0,-48) scale(0.5)"/></g>
+        </g>
 
         <g id="dial">
-          <circle r="182" fill="var(--minute-soft)" stroke="var(--case)" stroke-width="6"/>
+          <circle r="182" fill="var(--bezel)" stroke="var(--case)" stroke-width="7"/>
+          <circle r="188" fill="none" stroke="var(--pearl)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 11.81" opacity="0.95"/>
           <g class="fade" id="minNums"></g>
-          <circle r="150" fill="var(--face)" stroke="var(--case)" stroke-width="3"/>
+          <circle r="150" fill="var(--face)" stroke="var(--strap)" stroke-width="4"/>
           <g class="fade" id="halves">
             <path d="M0,-148A148,148 0 0 1 0,148Z" fill="var(--past)"/>
             <path d="M0,-148A148,148 0 0 0 0,148Z" fill="var(--to)"/>
@@ -174,26 +190,29 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
             <text class="half-label" x="46" y="44">PAST</text>
             <text class="half-label" x="-46" y="44">TO</text>
           </g>
-          <g class="fade" id="ticks" stroke="var(--ink)" stroke-linecap="round"></g>
+          <g class="fade" id="ticks" stroke="var(--muted)" stroke-linecap="round"></g>
           <g class="fade" id="hourNums"></g>
           <g class="fade" id="hourHand">
-            <line x1="0" y1="16" x2="0" y2="-80" stroke="var(--hour)" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="16" x2="0" y2="-72" stroke="var(--hour)" stroke-width="11" stroke-linecap="round"/>
+            <use href="#heart" fill="var(--hour)" stroke="var(--pearl)" stroke-width="1" transform="translate(0,-82) scale(1.55)"/>
             <line x1="0" y1="16" x2="0" y2="-80" stroke="transparent" stroke-width="36" stroke-linecap="round"/>
           </g>
           <g class="fade" id="minHand">
-            <line x1="0" y1="20" x2="0" y2="-134" stroke="var(--minute)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="0" y1="20" x2="0" y2="-118" stroke="var(--minute)" stroke-width="7" stroke-linecap="round"/>
+            <use href="#star" fill="var(--minute)" stroke="var(--pearl)" stroke-width="1.2" stroke-linejoin="round" transform="translate(0,-126) scale(1.15)"/>
             <line x1="0" y1="20" x2="0" y2="-134" stroke="transparent" stroke-width="32" stroke-linecap="round"/>
           </g>
           <g class="fade" id="secHand" pointer-events="none">
-            <line x1="0" y1="26" x2="0" y2="-138" stroke="var(--second)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="0" y1="26" x2="0" y2="-134" stroke="var(--second)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cy="-136" r="4" fill="var(--gold)" stroke="var(--gold-edge)" stroke-width="1"/>
           </g>
-          <circle r="9" fill="var(--case)" pointer-events="none"/>
-          <circle r="3" fill="var(--face)" pointer-events="none"/>
+          <circle r="11" fill="var(--gem-a)" stroke="url(#goldG)" stroke-width="4" pointer-events="none"/>
+          <circle cx="-3" cy="-3" r="3" fill="var(--pearl)" opacity="0.85" pointer-events="none"/>
         </g>
       </svg>
       <div class="legend">
-        <span class="lh"><i></i>Short hand: hours</span>
-        <span class="lm"><i></i>Long hand: minutes</span>
+        <span class="lh"><b>&#9829;</b>Short heart hand: hours</span>
+        <span class="lm"><b>&#9733;</b>Long star wand: minutes</span>
       </div>
     </div>
 
@@ -281,6 +300,7 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
   </div>
 </div>
 
+<canvas id="burst" aria-hidden="true"></canvas>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -490,6 +510,36 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; }
     return a;
   }
+  // hearts and stars that burst out of a button on a right answer
+  var cv = $("burst"), cx = cv.getContext("2d"), bits = [], braf = 0, blast = 0;
+  var BURST_COLORS = ["#ff4fa3", "#e3147c", "#a463ff", "#ffd25e", "#ff9fcd", "#4fd2e8"];
+  function heartPath(c, r) { c.beginPath(); c.moveTo(0, r * 0.6); c.bezierCurveTo(-r * 1.4, -r * 0.3, -r * 0.6, -r * 1.3, 0, -r * 0.5); c.bezierCurveTo(r * 0.6, -r * 1.3, r * 1.4, -r * 0.3, 0, r * 0.6); }
+  function starPath(c, r) { c.beginPath(); for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? r * 0.45 : r; c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.closePath(); }
+  function celebrate(from) {
+    if (reduce.matches) return;
+    var r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (var i = 0; i < 46; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 260 + Math.random() * 420;
+      bits.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 260, r: 6 + Math.random() * 8, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 10,
+        life: 0, max: 1.1 + Math.random() * 0.7, c: BURST_COLORS[i % BURST_COLORS.length], heart: i % 2 === 0 });
+    }
+    if (!braf) { blast = performance.now(); braf = requestAnimationFrame(burstFrame); }
+  }
+  function burstFrame(now) {
+    var dt = Math.min(0.05, (now - blast) / 1000); blast = now;
+    var dpr = window.devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
+    bits = bits.filter(function (b) { return (b.life += dt) < b.max; });
+    bits.forEach(function (b) {
+      b.vy += 900 * dt; b.vx *= 0.985; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vr * dt;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.rot); cx.globalAlpha = Math.min(1, 2 * (1 - b.life / b.max));
+      cx.fillStyle = b.c; (b.heart ? heartPath : starPath)(cx, b.r); cx.fill(); cx.restore();
+    });
+    braf = bits.length ? requestAnimationFrame(burstFrame) : 0;
+    if (!braf) cx.clearRect(0, 0, w, h);
+  }
+
   function setStars(bump) {
     ["starsRead", "starsSet"].forEach(function (id) {
       var e = $(id); e.textContent = "★ " + S.stars;
@@ -524,15 +574,15 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
     var fb = $("readFeedback");
     if (t === S.t) {
       S.answered = true; S.stars++; setStars(true);
-      b.classList.add("right");
+      b.classList.add("right"); celebrate(b);
       fb.className = "feedback good";
-      fb.textContent = "Yes! It is " + inWords(S.t) + ".";
+      fb.textContent = "Hooray! It is " + inWords(S.t) + "!";
       $("readNext").hidden = false; $("readNext").focus();
       render();
     } else {
       b.classList.add("wrong"); b.disabled = true;
       fb.className = "feedback";
-      fb.textContent = "Not quite. The short hand tells the hour. Try again.";
+      fb.textContent = "Almost! The short heart hand tells the hour. Try again.";
     }
   }
   $("readNext").onclick = newRead;
@@ -551,15 +601,16 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
     var fb = $("setFeedback"), a = parts(S.t), b = parts(S.target);
     if (S.t === S.target) {
       S.answered = true; S.stars++; setStars(true);
-      fb.className = "feedback good"; fb.textContent = "You did it! That is " + digitalText(S.target) + ".";
+      fb.className = "feedback good"; fb.textContent = "You did it, princess! That is " + digitalText(S.target) + "!";
+      celebrate($("setCheck"));
       $("setCheck").hidden = true; $("setNext").hidden = false; $("setNext").focus();
       dial.classList.add("locked");
       return;
     }
     fb.className = "feedback";
-    if (a.m === b.m) fb.textContent = "The long hand is right. Now fix the short hand for the hour.";
-    else if (a.h === b.h) fb.textContent = "The hour is right. Now move the long hand to " + pad(b.m) + ".";
-    else fb.textContent = "Not yet. Start with the long hand: point it at " + pad(b.m) + ".";
+    if (a.m === b.m) fb.textContent = "The star wand is right! Now move the heart hand to the hour.";
+    else if (a.h === b.h) fb.textContent = "The heart hand is right! Now point the star wand at " + pad(b.m) + ".";
+    else fb.textContent = "Not yet. Start with the star wand: point it at " + pad(b.m) + ".";
   };
   $("setNext").onclick = newSet;
 
