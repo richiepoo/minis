@@ -70,6 +70,18 @@ header p { margin: 0; color: var(--muted); font-weight: 700; }
 .hour-num { fill: var(--hour); font-size: 30px; }
 .min-num { fill: var(--minute); font-size: 15px; }
 .half-label { fill: var(--muted); font-size: 13px; letter-spacing: 0.08em; }
+.fade { transition: opacity 0.3s ease; }
+.fade.off { opacity: 0; pointer-events: none; }
+.btn, .chip span, .tabs button { transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.12s, opacity 0.2s; }
+.btn:active, .tabs button:active { transform: scale(0.95); }
+.choice.right { animation: pop 0.45s cubic-bezier(.3,1.6,.5,1); }
+.choice.wrong { animation: shake 0.35s ease; }
+.stars.bump { animation: pop 0.45s cubic-bezier(.3,1.6,.5,1); }
+.stage { animation: rise 0.28s ease-out; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes rise { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-weight: 800; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .legend i { display: inline-block; height: 8px; border-radius: 4px; }
@@ -153,26 +165,26 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
 
         <g id="dial">
           <circle r="182" fill="var(--minute-soft)" stroke="var(--case)" stroke-width="6"/>
-          <g id="minNums"></g>
+          <g class="fade" id="minNums"></g>
           <circle r="150" fill="var(--face)" stroke="var(--case)" stroke-width="3"/>
-          <g id="halves">
+          <g class="fade" id="halves">
             <path d="M0,-148A148,148 0 0 1 0,148Z" fill="var(--past)"/>
             <path d="M0,-148A148,148 0 0 0 0,148Z" fill="var(--to)"/>
             <line x1="0" y1="-148" x2="0" y2="148" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
             <text class="half-label" x="46" y="44">PAST</text>
             <text class="half-label" x="-46" y="44">TO</text>
           </g>
-          <g id="ticks" stroke="var(--ink)" stroke-linecap="round"></g>
-          <g id="hourNums"></g>
-          <g id="hourHand">
+          <g class="fade" id="ticks" stroke="var(--ink)" stroke-linecap="round"></g>
+          <g class="fade" id="hourNums"></g>
+          <g class="fade" id="hourHand">
             <line x1="0" y1="16" x2="0" y2="-80" stroke="var(--hour)" stroke-width="12" stroke-linecap="round"/>
             <line x1="0" y1="16" x2="0" y2="-80" stroke="transparent" stroke-width="36" stroke-linecap="round"/>
           </g>
-          <g id="minHand">
+          <g class="fade" id="minHand">
             <line x1="0" y1="20" x2="0" y2="-134" stroke="var(--minute)" stroke-width="7" stroke-linecap="round"/>
             <line x1="0" y1="20" x2="0" y2="-134" stroke="transparent" stroke-width="32" stroke-linecap="round"/>
           </g>
-          <g id="secHand" pointer-events="none">
+          <g class="fade" id="secHand" pointer-events="none">
             <line x1="0" y1="26" x2="0" y2="-138" stroke="var(--second)" stroke-width="2.5" stroke-linecap="round"/>
           </g>
           <circle r="9" fill="var(--case)" pointer-events="none"/>
@@ -320,17 +332,47 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
 
   // ---------- render ----------
   function render() {
-    var smooth = S.live ? S.sec / 60 : 0;
-    $("hourHand").setAttribute("transform", "rotate(" + (S.t + smooth) * 0.5 + ")");
-    $("minHand").setAttribute("transform", "rotate(" + ((S.t % 60) + smooth) * 6 + ")");
-    $("secHand").setAttribute("transform", "rotate(" + S.sec * 6 + ")");
     $("digital").innerHTML = digitalHTML(S.t);
     $("words").textContent = inWords(S.t);
     $("watchLabel").textContent = S.mode === "read" && !S.answered ? "Watch showing a mystery time" : "Watch showing " + digitalText(S.t);
+    kick();
+  }
+
+  // ---------- animation: springs drawn every display frame (60/120 Hz) ----------
+  // H.x = minutes shown on the dial (continuous), H.s = seconds shown. Each chases its target with a spring.
+  var H = { x: S.t, v: 0, s: 0, sv: 0 }, raf = 0, last = 0;
+  var reduce = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var hourG = $("hourHand"), minG = $("minHand"), secG = $("secHand");
+  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function spring(k, vk, target, w, zeta, dt) {
+    if (reduce.matches) { H[k] = target; H[vk] = 0; return true; }
+    var n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n;
+    for (var i = 0; i < n; i++) {
+      H[vk] += (-w * w * (H[k] - target) - 2 * zeta * w * H[vk]) * h;
+      H[k] += H[vk] * h;
+    }
+    if (Math.abs(H[k] - target) < 0.003 && Math.abs(H[vk]) < 0.02) { H[k] = target; H[vk] = 0; return true; }
+    return false;
+  }
+  function frame(now) {
+    var dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    var tgt, stgt;
+    if (S.live) {
+      var d = new Date(), secs = d.getSeconds() + d.getMilliseconds() / 1000;
+      tgt = (d.getHours() % 12) * 60 + d.getMinutes() + secs / 60; stgt = secs;
+    } else { tgt = S.t; stgt = 0; }
+    // aim at the nearest copy of the target so hands always take the short way round
+    var a = spring("x", "v", H.x + mod(tgt - H.x + 360, 720) - 360, S.drag ? 34 : 17, S.drag || S.live ? 1 : 0.68, dt);
+    var b = spring("s", "sv", H.s + mod(stgt - H.s + 30, 60) - 30, 16, S.live ? 1 : 0.7, dt);
+    H.x = mod(H.x, 720); H.s = mod(H.s, 60);
+    hourG.setAttribute("transform", "rotate(" + (H.x * 0.5).toFixed(3) + ")");
+    minG.setAttribute("transform", "rotate(" + (mod(H.x, 60) * 6).toFixed(3) + ")");
+    secG.setAttribute("transform", "rotate(" + (H.s * 6).toFixed(3) + ")");
+    raf = (S.live || !a || !b) ? requestAnimationFrame(frame) : 0;
   }
   function applyToggles() {
     ["hourNums", "hourHand", "minNums", "minHand", "ticks", "secHand", "halves"].forEach(function (k) {
-      $(k).toggleAttribute("hidden", !$("t-" + k).checked);
+      $(k).classList.toggle("off", !$("t-" + k).checked);
     });
     $("digital").hidden = !$("t-digital").checked;
     $("words").hidden = !$("t-words").checked;
@@ -448,7 +490,12 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; }
     return a;
   }
-  function setStars() { $("starsRead").textContent = $("starsSet").textContent = "★ " + S.stars; }
+  function setStars(bump) {
+    ["starsRead", "starsSet"].forEach(function (id) {
+      var e = $(id); e.textContent = "★ " + S.stars;
+      if (bump) { e.classList.remove("bump"); void e.getBoundingClientRect(); e.classList.add("bump"); }
+    });
+  }
 
   function newRead() {
     S.answered = false;
@@ -476,7 +523,7 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
     if (S.answered) return;
     var fb = $("readFeedback");
     if (t === S.t) {
-      S.answered = true; S.stars++; setStars();
+      S.answered = true; S.stars++; setStars(true);
       b.classList.add("right");
       fb.className = "feedback good";
       fb.textContent = "Yes! It is " + inWords(S.t) + ".";
@@ -503,7 +550,7 @@ legend { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-trans
   $("setCheck").onclick = function () {
     var fb = $("setFeedback"), a = parts(S.t), b = parts(S.target);
     if (S.t === S.target) {
-      S.answered = true; S.stars++; setStars();
+      S.answered = true; S.stars++; setStars(true);
       fb.className = "feedback good"; fb.textContent = "You did it! That is " + digitalText(S.target) + ".";
       $("setCheck").hidden = true; $("setNext").hidden = false; $("setNext").focus();
       dial.classList.add("locked");
