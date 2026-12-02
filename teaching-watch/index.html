@@ -40,8 +40,19 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.page { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); align-items: center; gap: 8px 20px; }
+.hero-text { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.scene { width: 100%; height: auto; display: block; overflow: visible; }
+.sound-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.btn.sound { background: var(--panel); color: var(--muted); font-size: 0.95rem; }
+.btn.sound[aria-pressed="true"] { background: linear-gradient(90deg, #ffd1e6, #e9dcff, #d4f1ff); color: var(--ink); border-color: var(--gem-b); }
+#unicorn { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 2.6s ease-in-out infinite; cursor: pointer; }
+#unicorn.hop { animation: hop 0.8s cubic-bezier(.3,1.4,.5,1); }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-1.5deg); } }
+@keyframes hop { 0% { transform: translateY(0); } 30% { transform: translateY(-26px) rotate(-8deg); } 60% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-8px); } 100% { transform: translateY(0); } }
+@media (max-width: 620px) { header { grid-template-columns: minmax(0, 1fr); } .scene { max-width: 300px; justify-self: center; order: -1; } }
 h1 { font-family: var(--script); font-weight: 400; font-size: 2.3rem; color: var(--hour); text-shadow: 0 2px 0 var(--panel), 0 4px 12px rgba(227, 20, 124, 0.25); line-height: 1.3; margin: 0; text-wrap: balance; }
 header p { margin: 0; color: var(--muted); font-weight: 700; }
 
@@ -136,8 +147,71 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
 
 <div class="page">
   <header>
-    <h1>Princess Time</h1>
-    <p>Drag the magic hands. Turn the helpers on and off.</p>
+    <div class="hero-text">
+      <h1>Princess Time</h1>
+      <p>Drag the magic hands. Turn the helpers on and off.</p>
+      <div class="sound-row">
+        <button type="button" class="btn sound" id="musicBtn" aria-pressed="false">&#9835; Play music</button>
+        <button type="button" class="btn sound" id="sfxBtn" aria-pressed="true">&#10024; Sounds on</button>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 330 200" role="img" aria-label="A unicorn under a rainbow">
+      <defs>
+        <linearGradient id="hornG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#f2b631"/></linearGradient>
+      </defs>
+      <g fill="none" stroke-width="12" stroke-linecap="round">
+        <path d="M14,188 A118,118 0 0 1 250,188" stroke="#ff7aa2"/>
+        <path d="M26,188 A106,106 0 0 1 238,188" stroke="#ffaa63"/>
+        <path d="M38,188 A94,94 0 0 1 226,188" stroke="#ffdc6a"/>
+        <path d="M50,188 A82,82 0 0 1 214,188" stroke="#8fe3a9"/>
+        <path d="M62,188 A70,70 0 0 1 202,188" stroke="#7fcbff"/>
+        <path d="M74,188 A58,58 0 0 1 190,188" stroke="#bb93ff"/>
+      </g>
+      <g fill="#ffffff">
+        <circle cx="16" cy="186" r="15"/><circle cx="36" cy="180" r="18"/><circle cx="58" cy="188" r="13"/><rect x="2" y="186" width="66" height="14" rx="7"/>
+        <circle cx="214" cy="188" r="16"/><circle cx="244" cy="178" r="22"/><circle cx="276" cy="182" r="20"/><circle cx="304" cy="190" r="14"/><rect x="200" y="186" width="118" height="14" rx="7"/>
+      </g>
+      <g class="twinkle" fill="#ffffff">
+        <path d="M120,40 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3z"/>
+        <path d="M300,40 l2.4,6 6,2.4 -6,2.4 -2.4,6 -2.4,-6 -6,-2.4 6,-2.4z"/>
+        <path d="M34,96 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z"/>
+      </g>
+      <g id="unicorn">
+        <g transform="translate(176,46)">
+          <!-- tail -->
+          <g><circle cx="24" cy="66" r="11" fill="#ff7aa2"/><circle cx="14" cy="78" r="10" fill="#ffdc6a"/><circle cx="12" cy="92" r="9" fill="#7fcbff"/><circle cx="18" cy="104" r="8" fill="#bb93ff"/></g>
+          <!-- back legs -->
+          <g fill="#ffffff" stroke="#f0a6cb" stroke-width="3">
+            <rect x="40" y="92" width="13" height="40" rx="6.5"/><rect x="86" y="92" width="13" height="40" rx="6.5"/>
+          </g>
+          <!-- body -->
+          <ellipse cx="68" cy="84" rx="44" ry="28" fill="#ffffff" stroke="#f0a6cb" stroke-width="3"/>
+          <!-- front legs -->
+          <g fill="#ffffff" stroke="#f0a6cb" stroke-width="3">
+            <rect x="54" y="98" width="13" height="38" rx="6.5"/><rect x="98" y="96" width="13" height="40" rx="6.5"/>
+          </g>
+          <g fill="#c58cff"><rect x="54" y="128" width="13" height="8" rx="3"/><rect x="98" y="128" width="13" height="8" rx="3"/><rect x="40" y="124" width="13" height="8" rx="3"/><rect x="86" y="124" width="13" height="8" rx="3"/></g>
+          <!-- neck -->
+          <path d="M84,76 C88,52 96,38 110,30 L128,46 C118,58 112,72 108,90 Z" fill="#ffffff" stroke="#f0a6cb" stroke-width="3" stroke-linejoin="round"/>
+          <!-- mane -->
+          <g><circle cx="104" cy="22" r="10" fill="#ff7aa2"/><circle cx="96" cy="34" r="10" fill="#ffaa63"/><circle cx="90" cy="47" r="9.5" fill="#ffdc6a"/><circle cx="86" cy="60" r="9" fill="#8fe3a9"/><circle cx="84" cy="72" r="8" fill="#7fcbff"/></g>
+          <!-- head -->
+          <ellipse cx="124" cy="36" rx="22" ry="18" fill="#ffffff" stroke="#f0a6cb" stroke-width="3"/>
+          <ellipse cx="141" cy="46" rx="14" ry="11" fill="#ffe1ef" stroke="#f0a6cb" stroke-width="3"/>
+          <circle cx="146" cy="44" r="1.8" fill="#d96aa2"/>
+          <path d="M115,33 q6,-6 12,0" fill="none" stroke="#6e1450" stroke-width="3" stroke-linecap="round"/>
+          <path d="M116,31 l-3,-4 M120,29 l-1,-5 M124,29 l1,-5" stroke="#6e1450" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="130" cy="42" r="4.5" fill="#ff9fcd" opacity="0.8"/>
+          <path d="M136,52 q5,4 9,0" fill="none" stroke="#d96aa2" stroke-width="2" stroke-linecap="round"/>
+          <!-- ear and horn -->
+          <path d="M108,22 L110,4 L121,18 Z" fill="#ffffff" stroke="#f0a6cb" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M120,20 L136,-14 L131,23 Z" fill="url(#hornG)" stroke="#d99a17" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M124,12 l8,2 M127,4 l6,1.5 M130,-4 l4,1" stroke="#d99a17" stroke-width="2" stroke-linecap="round"/>
+          <!-- forelock -->
+          <circle cx="114" cy="20" r="7" fill="#bb93ff"/>
+        </g>
+      </g>
+    </svg>
   </header>
 
   <div class="layout">
@@ -300,6 +374,7 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
   </div>
 </div>
 
+<canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="burst" aria-hidden="true"></canvas>
 <script>
 (function () {
@@ -388,6 +463,7 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
     hourG.setAttribute("transform", "rotate(" + (H.x * 0.5).toFixed(3) + ")");
     minG.setAttribute("transform", "rotate(" + (mod(H.x, 60) * 6).toFixed(3) + ")");
     secG.setAttribute("transform", "rotate(" + (H.s * 6).toFixed(3) + ")");
+    if (S.drag) trail();
     raf = (S.live || !a || !b) ? requestAnimationFrame(frame) : 0;
   }
   function applyToggles() {
@@ -433,6 +509,7 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
     var d = new Date();
     S.t = S.raw = (d.getHours() % 12) * 60 + d.getMinutes();
     S.sec = d.getSeconds();
+    Snd.tock(S.sec % 2 === 0);
     render();
   }
 
@@ -471,7 +548,9 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
       S.raw = mod(S.raw + d / 6, 720);
     }
     S.drag.last = p.deg;
+    var before = S.t;
     S.t = snap(S.raw);
+    if (S.t !== before) harp(S.t, S.drag.which);
     render();
   }
   dial.addEventListener("pointermove", function (ev) { if (S.drag) moveTo(pointerAt(ev), false); });
@@ -482,6 +561,7 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
   function nudge(mins) {
     if (S.live) setLive(false);
     S.t = S.raw = mod(S.t + mins, 720);
+    harp(S.t, Math.abs(mins) >= 60 ? "hour" : "min");
     render();
   }
   $("hourUp").onclick = function () { nudge(60); };
@@ -515,13 +595,32 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
   var BURST_COLORS = ["#ff4fa3", "#e3147c", "#a463ff", "#ffd25e", "#ff9fcd", "#4fd2e8"];
   function heartPath(c, r) { c.beginPath(); c.moveTo(0, r * 0.6); c.bezierCurveTo(-r * 1.4, -r * 0.3, -r * 0.6, -r * 1.3, 0, -r * 0.5); c.bezierCurveTo(r * 0.6, -r * 1.3, r * 1.4, -r * 0.3, 0, r * 0.6); }
   function starPath(c, r) { c.beginPath(); for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? r * 0.45 : r; c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.closePath(); }
+  // a few sparkles drift off the tip of whichever hand is being dragged
+  var lastTrail = 0;
+  function trail() {
+    var now = performance.now(); if (now - lastTrail < 28 || reduce.matches) return; lastTrail = now;
+    var hour = S.drag.which === "hour", deg = hour ? H.x * 0.5 : mod(H.x, 60) * 6, len = hour ? 84 : 128;
+    var pt = svg.createSVGPoint(), rad = deg * Math.PI / 180;
+    pt.x = len * Math.sin(rad); pt.y = -len * Math.cos(rad);
+    var q = pt.matrixTransform(svg.getScreenCTM());
+    for (var i = 0; i < 2; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 30 + Math.random() * 70;
+      bits.push({ x: q.x, y: q.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 20, r: 3 + Math.random() * 4, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 6,
+        life: 0, max: 0.5 + Math.random() * 0.4, c: RAINBOW[(Math.random() * RAINBOW.length) | 0], shape: "spark", g: 60 });
+    }
+    if (!braf) { blast = performance.now(); braf = requestAnimationFrame(burstFrame); }
+  }
+  var RAINBOW = ["#ff7aa2", "#ffaa63", "#ffdc6a", "#8fe3a9", "#7fcbff", "#bb93ff", "#ffffff"];
+  function sparkPath(c, r) { c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(0, 0, r, 0); c.quadraticCurveTo(0, 0, 0, r); c.quadraticCurveTo(0, 0, -r, 0); c.quadraticCurveTo(0, 0, 0, -r); }
+
   function celebrate(from) {
+    var u = $("unicorn"); u.classList.remove("hop"); void u.getBoundingClientRect(); u.classList.add("hop");
     if (reduce.matches) return;
     var r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     for (var i = 0; i < 46; i++) {
       var a = Math.random() * Math.PI * 2, sp = 260 + Math.random() * 420;
       bits.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 260, r: 6 + Math.random() * 8, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 10,
-        life: 0, max: 1.1 + Math.random() * 0.7, c: BURST_COLORS[i % BURST_COLORS.length], heart: i % 2 === 0 });
+        life: 0, max: 1.1 + Math.random() * 0.7, c: i % 3 === 2 ? RAINBOW[i % RAINBOW.length] : BURST_COLORS[i % BURST_COLORS.length], shape: ["heart", "star", "spark"][i % 3], g: 900 });
     }
     if (!braf) { blast = performance.now(); braf = requestAnimationFrame(burstFrame); }
   }
@@ -532,9 +631,9 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
     bits = bits.filter(function (b) { return (b.life += dt) < b.max; });
     bits.forEach(function (b) {
-      b.vy += 900 * dt; b.vx *= 0.985; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vr * dt;
+      b.vy += b.g * dt; b.vx *= 0.985; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vr * dt;
       cx.save(); cx.translate(b.x, b.y); cx.rotate(b.rot); cx.globalAlpha = Math.min(1, 2 * (1 - b.life / b.max));
-      cx.fillStyle = b.c; (b.heart ? heartPath : starPath)(cx, b.r); cx.fill(); cx.restore();
+      cx.fillStyle = b.c; (b.shape === "heart" ? heartPath : b.shape === "star" ? starPath : sparkPath)(cx, b.r); cx.fill(); cx.restore();
     });
     braf = bits.length ? requestAnimationFrame(burstFrame) : 0;
     if (!braf) cx.clearRect(0, 0, w, h);
@@ -574,13 +673,13 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
     var fb = $("readFeedback");
     if (t === S.t) {
       S.answered = true; S.stars++; setStars(true);
-      b.classList.add("right"); celebrate(b);
+      b.classList.add("right"); celebrate(b); Snd.yay();
       fb.className = "feedback good";
       fb.textContent = "Hooray! It is " + inWords(S.t) + "!";
       $("readNext").hidden = false; $("readNext").focus();
       render();
     } else {
-      b.classList.add("wrong"); b.disabled = true;
+      b.classList.add("wrong"); b.disabled = true; Snd.oops();
       fb.className = "feedback";
       fb.textContent = "Almost! The short heart hand tells the hour. Try again.";
     }
@@ -602,12 +701,12 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
     if (S.t === S.target) {
       S.answered = true; S.stars++; setStars(true);
       fb.className = "feedback good"; fb.textContent = "You did it, princess! That is " + digitalText(S.target) + "!";
-      celebrate($("setCheck"));
+      celebrate($("setCheck")); Snd.yay();
       $("setCheck").hidden = true; $("setNext").hidden = false; $("setNext").focus();
       dial.classList.add("locked");
       return;
     }
-    fb.className = "feedback";
+    fb.className = "feedback"; Snd.oops();
     if (a.m === b.m) fb.textContent = "The star wand is right! Now move the heart hand to the hour.";
     else if (a.h === b.h) fb.textContent = "The heart hand is right! Now point the star wand at " + pad(b.m) + ".";
     else fb.textContent = "Not yet. Start with the star wand: point it at " + pad(b.m) + ".";
@@ -628,7 +727,7 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
     else render();
   }
   document.querySelectorAll(".tabs button").forEach(function (b) {
-    b.onclick = function () { setMode(b.dataset.mode); };
+    b.onclick = function () { Snd.swish(); setMode(b.dataset.mode); };
   });
 
   // ---------- wiring ----------
@@ -641,6 +740,171 @@ legend { color: var(--hour) !important; font-weight: 800; font-size: 0.8rem; let
     else if (!S.live) { S.t = S.raw = snap(S.t); render(); }
   });
 
+  // ---------- sound: everything is synthesized, nothing is downloaded ----------
+  var Snd = (function () {
+    var AC = null, master, sfx, music, verb, timer = null, on = { sfx: true, music: false }, lastHarp = 0;
+    function midi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function ctx() {
+      if (!AC) {
+        var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+        try { AC = new C(); } catch (e) { return null; }
+        master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+        verb = AC.createConvolver();
+        var len = AC.sampleRate * 2.6, buf = AC.createBuffer(2, len, AC.sampleRate);
+        for (var ch = 0; ch < 2; ch++) { var d = buf.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+        verb.buffer = buf;
+        var wet = AC.createGain(); wet.gain.value = 0.32; verb.connect(wet); wet.connect(master);
+        sfx = AC.createGain(); sfx.gain.value = 0.55; sfx.connect(master); sfx.connect(verb);
+        music = AC.createGain(); music.gain.value = 0; music.connect(master); music.connect(verb);
+      }
+      if (AC.state === "suspended" && !document.hidden) AC.resume();
+      return AC;
+    }
+    // a music-box tine: a pure tone plus a brighter overtone that dies away quickly
+    function bell(dest, f, t, dur, vol) {
+      var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain();
+      o.frequency.value = f; o2.frequency.value = f * 3.01;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      g2.gain.setValueAtTime(0.35, t); g2.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.25);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest);
+      o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+    }
+    function blip(f1, f2, dur, vol, type) {
+      var t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(sfx); o.start(t); o.stop(t + dur + 0.05);
+    }
+    function ready() { return on.sfx && ctx(); }
+    var PENTA = [72, 74, 76, 79, 81, 84, 86, 88, 91, 93, 96, 98];
+
+    // An original little waltz in F, 3/4. [beat, midi note, beats long]
+    var MEL = [[0,81,1],[1,84,1],[2,89,1],[3,88,2],[5,86,1],[6,84,1],[7,81,1],[8,77,1],[9,79,3],
+      [12,81,1],[13,82,1],[14,84,1],[15,86,2],[17,84,1],[18,82,1],[19,81,1],[20,79,1],[21,81,3],
+      [24,84,1],[25,86,1],[26,88,1],[27,89,2],[29,84,1],[30,86,1],[31,82,1],[32,79,1],[33,81,2],[35,79,1],
+      [36,77,1],[37,81,1],[38,84,1],[39,82,1],[40,79,1],[41,76,1],[42,77,2],[44,76,0.5],[44.5,79,0.5],[45,77,3]];
+    var CH = [[53,[69,72]],[48,[64,67]],[53,[69,72]],[48,[64,67]],[53,[69,72]],[46,[62,65]],[48,[64,70]],[53,[69,72]],
+      [48,[64,67]],[53,[69,72]],[55,[62,70]],[48,[64,67]],[53,[69,72]],[48,[64,70]],[48,[64,67]],[53,[69,72]]];
+    var EVENTS = [];
+    MEL.forEach(function (n) { EVENTS.push([n[0], n[1], n[2], 0.2]); });
+    CH.forEach(function (c, bar) {
+      EVENTS.push([bar * 3, c[0], 3, 0.13]);
+      EVENTS.push([bar * 3 + 1, c[1][0], 1, 0.06]); EVENTS.push([bar * 3 + 1, c[1][1], 1, 0.05]);
+      EVENTS.push([bar * 3 + 2, c[1][0], 1, 0.05]); EVENTS.push([bar * 3 + 2, c[1][1], 1, 0.045]);
+    });
+    [101, 98, 96, 93, 89].forEach(function (m, i) { EVENTS.push([46.5 + i * 0.2, m, 1, 0.05]); }); // fairy twinkle at the end of each verse
+    EVENTS.sort(function (a, b) { return a[0] - b[0]; });
+    var BEAT = 60 / 100, LOOP = 48, idx = 0, loopAt = 0;
+    function schedule() {
+      var horizon = AC.currentTime + 0.3;
+      for (;;) {
+        var e = EVENTS[idx], t = loopAt + e[0] * BEAT;
+        if (t > horizon) break;
+        if (t > AC.currentTime - 0.05) bell(music, midi(e[1]), t, Math.max(0.6, e[2] * BEAT) + 1.1, e[3]);
+        if (++idx === EVENTS.length) { idx = 0; loopAt += LOOP * BEAT; }
+      }
+    }
+    function startMusic() {
+      if (!ctx() || timer) return;
+      idx = 0; loopAt = AC.currentTime + 0.15;
+      music.gain.cancelScheduledValues(AC.currentTime); music.gain.setTargetAtTime(0.75, AC.currentTime, 0.4);
+      schedule(); timer = setInterval(schedule, 60);
+    }
+    function stopMusic() {
+      if (!AC || !timer) return;
+      music.gain.cancelScheduledValues(AC.currentTime); music.gain.setTargetAtTime(0, AC.currentTime, 0.15);
+      clearInterval(timer); timer = null;
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!AC) return;
+      if (document.hidden) AC.suspend(); else AC.resume();
+    });
+    return {
+      on: on, ctx: ctx, startMusic: startMusic, stopMusic: stopMusic,
+      harp: function (t, which) {
+        if (!ready()) return;
+        var now = performance.now(); if (now - lastHarp < 30) return; lastHarp = now;
+        var m = which === "hour" ? PENTA[Math.floor(t / 60) % 12] - 12 : PENTA[Math.floor((t % 60) / 5)];
+        bell(sfx, midi(m), AC.currentTime, 0.9, which === "hour" ? 0.22 : 0.14);
+      },
+      pop: function () { if (ready()) blip(520, 980, 0.09, 0.12); },
+      swish: function () { if (!ready()) return; [96, 100, 103, 108].forEach(function (m, i) { bell(sfx, midi(m), AC.currentTime + i * 0.045, 0.5, 0.06); }); },
+      tock: function (hi) { if (ready()) blip(hi ? 1500 : 1150, hi ? 1300 : 1000, 0.045, 0.05, "triangle"); },
+      yay: function () {
+        if (!ready()) return;
+        var t = AC.currentTime;
+        [84, 88, 91, 96, 100, 103].forEach(function (m, i) { bell(sfx, midi(m), t + i * 0.075, 1.4, 0.16); });
+        for (var i = 0; i < 8; i++) bell(sfx, midi(103 + Math.floor(Math.random() * 10)), t + 0.5 + i * 0.05 + Math.random() * 0.03, 0.6, 0.04);
+      },
+      oops: function () {
+        if (!ready()) return;
+        var t = AC.currentTime;
+        [[76, 0], [72, 0.16]].forEach(function (n) {
+          var o = AC.createOscillator(), g = AC.createGain(); o.type = "triangle"; o.frequency.value = midi(n[0]);
+          g.gain.setValueAtTime(0.0001, t + n[1]); g.gain.exponentialRampToValueAtTime(0.12, t + n[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + 0.28);
+          o.connect(g); g.connect(sfx); o.start(t + n[1]); o.stop(t + n[1] + 0.32);
+        });
+      },
+      unicorn: function () {
+        if (!ctx()) return;
+        var t = AC.currentTime;
+        [79, 84, 88, 91, 96, 100, 103, 108].forEach(function (m, i) { bell(sfx, midi(m), t + i * 0.04, 0.9, 0.08); });
+      }
+    };
+  })();
+  function harp(t, which) { Snd.harp(t, which); }
+
+  // music and sound switches, remembered on this device
+  function paintSound() {
+    $("musicBtn").setAttribute("aria-pressed", String(Snd.on.music));
+    $("musicBtn").innerHTML = Snd.on.music ? "&#9835; Music on" : "&#9835; Play music";
+    $("sfxBtn").setAttribute("aria-pressed", String(Snd.on.sfx));
+    $("sfxBtn").innerHTML = Snd.on.sfx ? "&#10024; Sounds on" : "&#10024; Sounds off";
+    try { localStorage.setItem("teaching-watch-sound", JSON.stringify(Snd.on)); } catch (e) {}
+  }
+  try { var so = JSON.parse(localStorage.getItem("teaching-watch-sound") || "null"); if (so) { Snd.on.sfx = so.sfx !== false; Snd.on.music = !!so.music; } } catch (e) {}
+  $("musicBtn").onclick = function () { Snd.on.music = !Snd.on.music; if (Snd.on.music) Snd.startMusic(); else Snd.stopMusic(); paintSound(); };
+  $("sfxBtn").onclick = function () { Snd.on.sfx = !Snd.on.sfx; paintSound(); Snd.pop(); };
+  // browsers only allow sound after a tap, so the first tap anywhere wakes the audio (and the music, if it was left on)
+  document.addEventListener("pointerdown", function wake() {
+    if (Snd.ctx() && Snd.on.music) Snd.startMusic();
+    document.removeEventListener("pointerdown", wake);
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".btn");
+    if (b && !b.classList.contains("choice") && b.id !== "setCheck" && b.id !== "musicBtn" && b.id !== "sfxBtn") Snd.pop();
+  });
+  document.querySelectorAll(".chip input").forEach(function (i) { i.addEventListener("change", function () { Snd.pop(); }); });
+  $("unicorn").addEventListener("click", function (ev) { Snd.unicorn(); celebrate($("unicorn")); });
+
+  // ---------- ambient sparkles drifting over the page ----------
+  (function () {
+    var c = $("sky"), g = c.getContext("2d"), dots = [], N = 34;
+    function seed(d, top) {
+      d.x = Math.random(); d.y = top ? 1.05 : Math.random(); d.r = 2 + Math.random() * 4.5; d.sp = 0.006 + Math.random() * 0.014;
+      d.ph = Math.random() * 6.3; d.tw = 1.5 + Math.random() * 2.5; d.c = RAINBOW[(Math.random() * RAINBOW.length) | 0]; d.sway = Math.random() * 6.3;
+      return d;
+    }
+    for (var i = 0; i < N; i++) dots.push(seed({}, false));
+    var lastT = performance.now();
+    function draw(now) {
+      var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+      var dpr = window.devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      var t = now / 1000;
+      dots.forEach(function (d) {
+        d.y -= d.sp * dt; if (d.y < -0.05) seed(d, true);
+        var x = d.x * w + Math.sin(t * 0.6 + d.sway) * 12, y = d.y * h, k = 0.55 + 0.45 * Math.sin(t * d.tw + d.ph);
+        g.save(); g.translate(x, y); g.rotate(t * 0.3 + d.ph); g.globalAlpha = 0.35 + 0.6 * k; g.fillStyle = d.c;
+        sparkPath(g, d.r * (0.7 + 0.5 * k)); g.fill(); g.restore();
+      });
+      if (!reduce.matches) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  paintSound();
   load(); applyStep(); applyToggles(); setStars(); render();
 })();
 </script>
